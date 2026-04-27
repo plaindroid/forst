@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheese Tactics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Setup Modal -->
+  <div id="modal-setup" class="modal-overlay">
+    <div class="modal-box">
+      <h1 class="modal-title">🧀 CHEESE TACTICS 🧀</h1>
+      <p class="modal-subtitle">A turn-based strategy of dairy proportions</p>
+      <div class="cheese-roster">
+        <div class="roster-entry"><span class="re">🧀</span><strong>Cheddar</strong> — Balanced fighter</div>
+        <div class="roster-entry"><span class="re">🫕</span><strong>Brie</strong> — Heals nearby allies</div>
+        <div class="roster-entry"><span class="re">🔴</span><strong>Gouda</strong> — Armored tank</div>
+        <div class="roster-entry"><span class="re">⚡</span><strong>Parmesan</strong> — Glass cannon</div>
+        <div class="roster-entry"><span class="re">💀</span><strong>Stilton</strong> — Applies mold DOT</div>
+        <div class="roster-entry"><span class="re">🫧</span><strong>Mozzarella</strong> — Long-range attacker</div>
+      </div>
+      <div class="mode-buttons">
+        <button class="btn btn-primary" id="btn-pve">⚔️ Player vs AI</button>
+        <button class="btn btn-secondary" id="btn-pvp">👥 2 Player Hotseat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hotseat Pass Modal -->
+  <div id="modal-pass" class="modal-overlay hidden">
+    <div class="modal-box modal-small">
+      <h2 id="pass-title">Pass the device</h2>
+      <p id="pass-subtitle"></p>
+      <button class="btn btn-primary" id="btn-pass-ready">Ready</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="modal-gameover" class="modal-overlay hidden">
+    <div class="modal-box modal-small">
+      <h2 id="gameover-title"></h2>
+      <p id="gameover-subtitle"></p>
+      <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app">
+    <header id="header">
+      <div id="header-left">
+        <span id="game-title">🧀 CHEESE TACTICS</span>
+      </div>
+      <div id="header-center">
+        <span id="turn-info">Round 1</span>
+        <span id="team-info"></span>
+      </div>
+      <div id="header-right">
+        <button class="btn btn-small" id="btn-end-turn">End Turn</button>
+      </div>
+    </header>
+
+    <div id="game-area">
+      <div id="grid-wrapper">
+        <div id="grid-container"></div>
+      </div>
+
+      <aside id="unit-panel">
+        <div id="panel-empty">
+          <p>Select a unit to see its stats</p>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch swatch-move"></span> Move range</div>
+            <div class="legend-item"><span class="swatch swatch-attack"></span> Attack range</div>
+            <div class="legend-item"><span class="swatch swatch-team0"></span> Your team</div>
+            <div class="legend-item"><span class="swatch swatch-team1"></span> Enemy team</div>
+          </div>
+        </div>
+        <div id="panel-unit" class="hidden">
+          <div id="panel-emoji"></div>
+          <div id="panel-name"></div>
+          <div id="panel-flavor"></div>
+          <div id="panel-hp-bar-wrap">
+            <div id="panel-hp-bar"><div id="panel-hp-fill"></div></div>
+            <span id="panel-hp-text"></span>
+          </div>
+          <table id="panel-stats">
+            <tr><td>ATK</td><td id="stat-atk"></td><td>DEF</td><td id="stat-def"></td></tr>
+            <tr><td>MOV</td><td id="stat-mov"></td><td>RNG</td><td id="stat-rng"></td></tr>
+          </table>
+          <div id="panel-ability"></div>
+          <div id="panel-status"></div>
+          <div id="panel-actions">
+            <button class="btn btn-small" id="btn-skip-move">Skip Move</button>
+            <button class="btn btn-small" id="btn-skip-attack">Skip Attack</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer id="footer">
+      <div id="combat-log-wrap">
+        <span id="log-label">Combat Log</span>
+        <div id="combat-log"></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
